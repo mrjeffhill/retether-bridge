@@ -1,0 +1,29 @@
+{
+  "name": "retether-bridge",
+  "version": "0.1.0",
+  "description": "Reference bridge for Retether, an open protocol for bringing AI agents into games as co-op teammates.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "retether-bridge": "./src/cli.ts"
+  },
+  "scripts": {
+    "start": "tsx src/cli.ts",
+    "example:hello": "tsx examples/hello-agent.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/protocol.test.ts test/bridge.test.ts test/presets.test.ts"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "@types/ws": "^8.5.12",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  },
+  "packageManager": "pnpm@12.15.0"
+}

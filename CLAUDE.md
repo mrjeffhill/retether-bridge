@@ -40,11 +40,13 @@ events → session end. JSON over WebSocket, versioned (`"retether": "0.1"`).
 Game-agnostic core and game-specific vocabularies (Hard Fork defines its own
 intents/entities as an extension).
 
-## Open decisions (ask the maintainer before choosing)
-- Bridge implementation language: TypeScript/Node vs. Python. `.gitignore` covers
-  both for now.
-- Schema format: JSON Schema vs. TypeScript types as the source of truth.
-- Voice: text-only in v0, or carry STT/TTS through the bridge?
+## Decisions
+- Bridge language: **TypeScript/Node** (pnpm, ESM, run with `tsx`, no build step).
+- Schema source of truth: **TypeScript types** in `src/protocol.ts`; docs/PROTOCOL.md explains them.
+- Voice: **text-only in v0**; each side does its own STT/TTS.
+
+## Commands
+- `pnpm start` (bridge + presets), `pnpm test` (node:test), `pnpm typecheck`.
 
 ## Working agreements
 - Spec first, then the smallest bridge that lets one agent drive one Hard Fork companion.
