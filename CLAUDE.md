@@ -1,6 +1,7 @@
 # CLAUDE.md — Retether Bridge
 
-Notes for Claude when Jeff opens this repo. Read this first.
+Notes for Claude working in this repo. Read this first. This repo is public: keep
+private or personal context out of it (project-private notes live with the maintainer).
 
 ## What this is
 **Retether** is an open protocol (plus a reference bridge) that lets AI agents join
@@ -10,14 +11,11 @@ one game. Retether aims to be the open, game-agnostic version.
 
 - This repo is **public**, Apache-2.0 (the patent grant helps adoption).
 - Reference game: **Hard Fork** (sibling repo `../hard-fork`, private, UE5).
-- Agents that should speak it: Hard Fork's built-in companions, and later
-  Jeff's **Bitsy** (bitsy-studio) plus any third-party agent.
-- The name ties back to Bitsy's core idea: the agent is *tethered* to its user
-  (history, values, goals) regardless of LLM provider, and Retether carries that
-  same agent into a game.
+- Agents that should speak it: Hard Fork's built-in companions and any third-party agent.
+- The name: an agent stays *tethered* to its user (history, values, goals) regardless
+  of LLM provider, and Retether carries that same agent into a game.
 
-**Priority rule:** Bitsy Studio comes first; this is a POC. Keep v0 minimal and
-avoid scope creep.
+**Scope rule:** this is a POC. Keep v0 minimal and avoid scope creep.
 
 ## Architecture (agreed direction)
 ```
@@ -42,13 +40,12 @@ events → session end. JSON over WebSocket, versioned (`"retether": "0.1"`).
 Game-agnostic core and game-specific vocabularies (Hard Fork defines its own
 intents/entities as an extension).
 
-## Open decisions (ask Jeff before choosing)
-- Bridge implementation language: TypeScript/Node vs. Python. Jeff is fluent in both;
-  Bitsy's stack may tip it. `.gitignore` covers both for now.
+## Open decisions (ask the maintainer before choosing)
+- Bridge implementation language: TypeScript/Node vs. Python. `.gitignore` covers
+  both for now.
 - Schema format: JSON Schema vs. TypeScript types as the source of truth.
 - Voice: text-only in v0, or carry STT/TTS through the bridge?
 
 ## Working agreements
-- Jeff: ~27 yrs engineering, AI engineer / full-stack architect. Skip basics.
 - Spec first, then the smallest bridge that lets one agent drive one Hard Fork companion.
 - Never commit secrets (`.env` is ignored). This repo is public.
