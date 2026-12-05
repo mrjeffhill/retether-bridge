@@ -7,8 +7,12 @@
 ## Roles
 - **Game**: owns the world, simulation, and reflexes (movement, aiming, pathing).
 - **Agent**: owns reasoning, personality, memory, and conversation.
-- **Bridge**: routes messages between one game and any number of agents, and hosts
-  built-in agent presets. It may run on another machine.
+- **Bridge**: routes messages between one game and any number of external agents.
+  It may run on another machine. It can also run scripted sample agents (presets).
+
+A game's own companions (built-ins) can run inside the game. They should still exchange these
+exact messages with the game, over an in-process transport, so anything a built-in can do an
+external agent can do too. See [Built-in agents and takeover](#built-in-agents-and-takeover).
 
 ## Transport
 JSON text messages over WebSocket. The reference bridge listens on `ws://127.0.0.1:7811`
@@ -66,7 +70,15 @@ Every message has the same envelope:
 | `hear` | game → agents | `speaker` (`"player"` or an entity id), `text`. |
 | `say` | agent → game | `text`. The game shows it (and may voice it). |
 | `intent` | agent → game | `action` (e.g. `follow`, `gather`, `guard`, `scout`, `goto`, `stop`, or namespaced game actions), optional `args`. |
-| `intent_status` | game → agent | `status` (`accepted`, `progress`, `done`, `failed`), optional `reason`. `replyTo` names the intent. |
+| `intent_status` | game → agent | `status` (`accepted`, `progress`, `done`, `failed`), optional `reason` (why it failed) and `detail` (e.g. progress `"Wood 2/3"`, or what was delivered). `replyTo` names the intent. A newer intent for the same body ends the older one with `failed`, reason `superseded`. |
+
+## Built-in agents and takeover
+- A game may fill slots with its own built-in agents. A `join` from an external agent for a slot
+  that a built-in holds succeeds: the game sends the built-in `leave` (reason `replaced by <name>`)
+  and grants the slot. The game's body for that slot (e.g. a drone) stays; only the mind changes.
+- A built-in never replaces an external agent, and two external agents can't share a slot
+  (`join_rejected`).
+- When the external agent leaves, or the bridge connection drops, the built-in joins again.
 
 ## Design rules
 - No pixels and no frame-level control. Intents must still make sense after 1–3 s of latency.

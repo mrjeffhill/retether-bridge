@@ -92,7 +92,10 @@ export type IntentStatus = "accepted" | "progress" | "done" | "failed";
 /** Game -> agent: progress on an intent. `replyTo` on the envelope names the intent. */
 export interface IntentStatusBody {
   status: IntentStatus;
+  /** Why it failed, e.g. "no Wood nearby" or "superseded". */
   reason?: string;
+  /** Progress or result, e.g. "Wood 2/3". */
+  detail?: string;
 }
 
 /** Either side: the session (or this agent's part in it) is ending. */
