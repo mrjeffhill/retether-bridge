@@ -16,6 +16,7 @@ import {
   makeEnvelope,
   ObserveBody,
   parseEnvelope,
+  SayBody,
   StatusBody,
 } from "./protocol.ts";
 
@@ -107,8 +108,10 @@ export class RetetherAgent extends EventEmitter<AgentEvents> {
     this.socket?.close(1000, "agent closed");
   }
 
-  say(text: string): void {
-    this.send("say", { text });
+  /** Says a line; `emote` (one of the `emotes` the game listed in `joined`) shows it on the companion's body. */
+  say(text: string, emote?: string): void {
+    const body: SayBody = emote ? { text, emote } : { text };
+    this.send("say", body);
   }
 
   /** Sends an intent; returns its id so `intent_status` replies can be matched (`replyTo`). */

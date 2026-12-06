@@ -54,6 +54,8 @@ export interface JoinedBody {
   slot: string;
   entity: string;
   name: string;
+  /** What the companion's body can show with a line (`say`'s `emote`), e.g. ["happy", "shrug", "wave"]. */
+  emotes?: string[];
 }
 
 /** Game -> agent: the slot was refused. */
@@ -64,6 +66,8 @@ export interface JoinRejectedBody {
 /** Agent -> game: the companion speaks. */
 export interface SayBody {
   text: string;
+  /** How the body shows the line: one of `joined`'s `emotes`. Games ignore ones they don't have. */
+  emote?: string;
 }
 
 /** Game -> agents: someone in the game spoke. */

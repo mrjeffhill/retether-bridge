@@ -42,15 +42,17 @@ test("agent messages reach the game stamped with the agent's id; replies reach t
   assert.equal(forwarded.from, a.id);
   assert.equal(forwarded.id, join.id);
 
-  game.send("joined", { slot: "machine-ai", entity: "companion.machine-ai", name: "Machine AI" }, { to: a.id });
+  game.send("joined", { slot: "machine-ai", entity: "companion.machine-ai", name: "Machine AI", emotes: ["happy", "wave"] }, { to: a.id });
   const joined = await a.client.next("joined");
   assert.equal(joined.from, "game");
   assert.equal(joined.body.entity, "companion.machine-ai");
+  assert.deepEqual(joined.body.emotes, ["happy", "wave"]);
 
-  a.client.send("say", { text: "Hello." });
+  a.client.send("say", { text: "Hello.", emote: "wave" });
   const said = await game.next("say");
   assert.equal(said.from, a.id);
   assert.equal(said.body.text, "Hello.");
+  assert.equal(said.body.emote, "wave");
 
   await a.client.close();
   await game.close();

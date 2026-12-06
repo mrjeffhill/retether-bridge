@@ -58,7 +58,7 @@ Every message has the same envelope:
 | Type | Direction | Body |
 |---|---|---|
 | `join` | agent → game | `name`, optional `slot` (one of the game's `slots`). |
-| `joined` | game → agent | `slot`, `entity` (the game's id for the companion), `name`. |
+| `joined` | game → agent | `slot`, `entity` (the game's id for the companion), `name`, optional `emotes` (the words the companion's body can show, e.g. `["happy", "shrug", "wave"]`). |
 | `join_rejected` | game → agent | `reason`. The bridge stops replaying that join. |
 | `leave` | either way | optional `reason`. |
 
@@ -68,7 +68,7 @@ Every message has the same envelope:
 | `observe` | game → agents | Structured state; the shape is game-defined (time of day, player, inventory, nearby things). Sent on a cadence the game chooses and right after `joined`. |
 | `event` | game → agents | `name` (namespaced, e.g. `hardfork.night_started`), optional `data`. |
 | `hear` | game → agents | `speaker` (`"player"` or an entity id), `text`. |
-| `say` | agent → game | `text`. The game shows it (and may voice it). |
+| `say` | agent → game | `text`, optional `emote` (one of `joined`'s `emotes`). The game shows the line (and may voice it), and its body shows the emote; the game ignores an emote it doesn't have. |
 | `intent` | agent → game | `action` (e.g. `follow`, `gather`, `guard`, `scout`, `goto`, `stop`, or namespaced game actions), optional `args`. |
 | `intent_status` | game → agent | `status` (`accepted`, `progress`, `done`, `failed`), optional `reason` (why it failed) and `detail` (e.g. progress `"Wood 2/3"`, or what was delivered). `replyTo` names the intent. A newer intent for the same body ends the older one with `failed`, reason `superseded`. |
 
