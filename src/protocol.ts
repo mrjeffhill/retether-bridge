@@ -56,6 +56,14 @@ export interface JoinedBody {
   name: string;
   /** What the companion's body can show with a line (`say`'s `emote`), e.g. ["happy", "shrug", "wave"]. */
   emotes?: string[];
+  /** The game's name, for the agent to say where it is ("Hard Fork"). */
+  game?: string;
+  /**
+   * The slot's role, in words, for an agent that brings its own mind: the world, the companion's part in it,
+   * what it can do (the intents and their args) and, if the game has one, a reply format. Markdown. The
+   * agent plays the role in its own character.
+   */
+  brief?: string;
 }
 
 /** Game -> agent: the slot was refused. */
@@ -80,10 +88,18 @@ export interface HearBody {
 export interface EventBody {
   name: string;
   data?: Record<string, unknown>;
+  /** The event in words for this agent, as the game would show it ("Night has fallen."). Absent when it isn't worth a remark. */
+  text?: string;
+  /** How much it matters: "key" (worth a word now), "minor" (only now and then). Absent: ordinary. */
+  weight?: "key" | "minor";
 }
 
-/** Game -> agents: structured world state. The shape is game-defined. */
-export type ObserveBody = Record<string, unknown>;
+/**
+ * Game -> agents: structured world state. The shape is game-defined. Two optional fields have a meaning
+ * any agent can use without knowing the game: `hud`, the agent's HUD as text (what the player's HUD would
+ * show it), and `initiative`, what it could usefully do on its own right now (empty: nothing, or not now).
+ */
+export type ObserveBody = Record<string, unknown> & { hud?: string; initiative?: string };
 
 /** Agent -> game: a high-level action for the game's reflex layer to carry out. */
 export interface IntentBody {

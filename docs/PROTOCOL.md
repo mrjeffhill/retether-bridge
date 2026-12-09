@@ -58,7 +58,7 @@ Every message has the same envelope:
 | Type | Direction | Body |
 |---|---|---|
 | `join` | agent → game | `name`, optional `slot` (one of the game's `slots`). |
-| `joined` | game → agent | `slot`, `entity` (the game's id for the companion), `name`, optional `emotes` (the words the companion's body can show, e.g. `["happy", "shrug", "wave"]`). |
+| `joined` | game → agent | `slot`, `entity` (the game's id for the companion), `name`, optional `emotes` (the words the companion's body can show, e.g. `["happy", "shrug", "wave"]`), optional `game` (its name) and `brief` (the role in words; see below). |
 | `join_rejected` | game → agent | `reason`. The bridge stops replaying that join. |
 | `leave` | either way | optional `reason`. |
 
@@ -66,7 +66,7 @@ Every message has the same envelope:
 | Type | Direction | Body |
 |---|---|---|
 | `observe` | game → agents | Structured state; the shape is game-defined (time of day, inventory, nearby things). Sent on a cadence the game chooses and right after `joined`, addressed to each agent (see the party convention below). |
-| `event` | game → agents | `name` (namespaced, e.g. `hardfork.night_started`), optional `data`. |
+| `event` | game → agents | `name` (namespaced, e.g. `hardfork.night_started`), optional `data`, optional `text` (the event in words for this agent, e.g. `"Night has fallen."`; absent when it isn't worth a remark) and `weight` (`key`: worth a word now; `minor`: only now and then). |
 | `hear` | game → agents | `speaker` (`"player"` or an entity id), `text`. |
 | `say` | agent → game | `text`, optional `emote` (one of `joined`'s `emotes`). The game shows the line (and may voice it), and its body shows the emote; the game ignores an emote it doesn't have. |
 | `intent` | agent → game | `action` (e.g. `follow`, `gather`, `guard`, `scout`, `goto`, `stop`, or namespaced game actions), optional `args`. |
@@ -78,6 +78,19 @@ entry per member, humans and agents alike, each with the same fields where they 
 `kind`: `human` or `agent`, position, health, what it carries). The receiving agent's own entry carries
 `you: true`, so each agent gets its own copy of the observation. Bearings to other members (`fromYou`)
 are relative to the recipient. A member without a body in the world is listed with `body: false`.
+
+### What any agent can play from (brief, HUD, words)
+A game's vocabulary is its own, so an agent that brings its own mind would otherwise need to know each game
+to play it. A game can spare it that with a few optional fields:
+
+- `joined.brief`: the slot's role in words (Markdown): the world, the companion's part in it, what it can do
+  (the intents and their args) and, if the game has one, a reply format. The agent plays the role in its own
+  character; a game's built-in companion may have a personality of its own that the brief leaves out.
+- `observe.hud`: the agent's HUD as text, one panel a line, the same view the game's own companion answers
+  from (and the player's HUD shows). `observe.initiative`: what the agent could usefully do on its own right
+  now, in words (empty: nothing, or not now: at night, or while it's busy). When to take the chance (how long
+  it's been quiet, when it last acted) is the agent's call.
+- `event.text` and `event.weight`: what happened, in words, and how much it matters.
 
 ### Runs (observation convention)
 A game with saves has more than one timeline: a new game starts a run, and loading a save goes back to a
