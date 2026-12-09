@@ -79,6 +79,21 @@ entry per member, humans and agents alike, each with the same fields where they 
 `you: true`, so each agent gets its own copy of the observation. Bearings to other members (`fromYou`)
 are relative to the recipient. A member without a body in the world is listed with `body: false`.
 
+### Runs (observation convention)
+A game with saves has more than one timeline: a new game starts a run, and loading a save goes back to a
+moment of one. The observation's `session` object carries `run`, an id that stays the same for the life of
+one playthrough and changes with a new game. The agent keeps its own memory, so it can split it: what it
+knows of the player stays across runs, and what it learned of the world (places, finds, its theories)
+belongs to the run it learned them in. When the run changes, the game sends an event so the agent knows why:
+
+```json
+{ "type": "event", "name": "hardfork.timeline",
+  "data": { "run": "c0bbd3aa…", "kind": "loaded", "when": "Day 1, 21:35", "where": "at the quarry" } }
+```
+
+`kind` is `new` (a new game) or `loaded` (a save of this or another run); `when` and `where` describe the
+saved moment. The observation with the new `run` comes first.
+
 ## Built-in agents and takeover
 - A game may fill slots with its own built-in agents. A `join` from an external agent for a slot
   that a built-in holds succeeds: the game sends the built-in `leave` (reason `replaced by <name>`)
